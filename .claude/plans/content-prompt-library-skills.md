@@ -3,8 +3,8 @@ title: Add a Skills section to the prompt library with the LinkedIn Birthday Rep
 branch: content/prompt-library-skills
 author: claude-opus-5-5 for Gaurav
 risk: low
-status: draft
-approved_by:
+status: approved
+approved_by: udzialmeansshare
 ---
 
 ## Goal
