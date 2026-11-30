@@ -3,8 +3,8 @@ title: Link /about/ from the navbar and footer, and ship the /about/ updates tha
 branch: feat/about-nav
 author: claude-opus-5-5 for Gaurav
 risk: high
-status: draft
-approved_by:
+status: approved
+approved_by: udzialmeansshare
 ---
 
 ## Goal
