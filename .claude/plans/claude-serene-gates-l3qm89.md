@@ -3,8 +3,8 @@ title: Improve the prompts on the Prompt Library page (accuracy, structure, safe
 branch: claude/serene-gates-l3qm89
 author: claude-opus-5-5 for Gaurav
 risk: low
-status: draft
-approved_by:
+status: approved
+approved_by: udzialmeansshare
 ---
 
 ## Goal
