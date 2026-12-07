@@ -797,13 +797,6 @@ export const linkGroups: LinkGroup[] = [
         tags: ['social', 'topmate', 'mentorship'],
       },
       {
-        title: 'Newsletter',
-        desc: 'Testing, automation and AI in your inbox',
-        href: 'https://newsletter.gauravkhurana.com',
-        external: true,
-        tags: ['newsletter', 'email', 'subscribe'],
-      },
-      {
         title: 'Buy Me a Coffee (Ko-fi)',
         desc: 'Support the free content',
         href: 'https://ko-fi.com/gauravkhurana',
