@@ -36,7 +36,7 @@ export default function Feeds(): React.JSX.Element {
                   <div className="card__footer">
                     <Link
                       className="button button--primary"
-                      to="/blog/rss.xml"
+                      to="pathname:///blog/rss.xml"
                       target="_blank">
                       View RSS Feed
                     </Link>
@@ -59,7 +59,7 @@ export default function Feeds(): React.JSX.Element {
                   <div className="card__footer">
                     <Link
                       className="button button--primary"
-                      to="/blog/atom.xml"
+                      to="pathname:///blog/atom.xml"
                       target="_blank">
                       View Atom Feed
                     </Link>
@@ -110,9 +110,8 @@ export default function Feeds(): React.JSX.Element {
               <div className="row">
                 <div className="col col--3">
                   <Link 
-                    to="https://newsletter.gauravkhurana.com/" 
-                    className="button button--secondary button--block"
-                    target="_blank">
+                    to="/newsletter/"
+                    className="button button--secondary button--block">
                     Newsletter
                   </Link>
                 </div>
