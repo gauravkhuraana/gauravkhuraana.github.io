@@ -415,6 +415,11 @@ const config: Config = {
             },
             {
               type: 'doc',
+              docId: 'AI/ai-a-to-z',
+              label: 'AI A to Z',
+            },
+            {
+              type: 'doc',
               docId: 'AI/github-copilot',
               label: 'GitHub Copilot',
             },
