@@ -11,7 +11,7 @@ import {linkGroups, totalLinkCount, type SiteLink} from '@site/src/data/siteLink
 const PAGE_DESCRIPTION =
   `Every page on gauravkhurana.com in one place — ${totalLinkCount}+ links covering AI, ` +
   'test automation, software testing, API testing, tools, career guidance, free courses, ' +
-  'practice sites and social profiles.';
+  'free tools, practice sites and social profiles.';
 
 // desc and tags are never rendered — they exist purely so the filter can match on more
 // than the visible title (searching "playwright" finds AI Browser Automation, etc.).

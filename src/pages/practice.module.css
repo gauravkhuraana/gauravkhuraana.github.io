@@ -67,6 +67,11 @@
   color: #991b1b;
 }
 
+.badgeLegacy {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
 [data-theme='dark'] .badgeUI {
   background-color: #1e3a5f;
   color: #93c5fd;
@@ -90,6 +95,11 @@
 [data-theme='dark'] .badgeSecurity {
   background-color: #5c1a1a;
   color: #fca5a5;
+}
+
+[data-theme='dark'] .badgeLegacy {
+  background-color: #4a3410;
+  color: #fcd34d;
 }
 
 .cardTitle {

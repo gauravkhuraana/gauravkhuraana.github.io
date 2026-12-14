@@ -75,10 +75,10 @@ export const linkGroups: LinkGroup[] = [
         tags: ['learn', 'training', 'udemy', 'topmate'],
       },
       {
-        title: 'Practice Sites',
-        desc: 'Free hands-on playgrounds for UI, API, bug hunting and security',
+        title: 'Free Tools',
+        desc: 'Practice sites for UI, API, bug hunting and security, plus everyday tools',
         href: '/practice/',
-        tags: ['hands-on', 'labs', 'exercises'],
+        tags: ['hands-on', 'labs', 'exercises', 'tools'],
       },
     ],
   },
@@ -660,13 +660,13 @@ export const linkGroups: LinkGroup[] = [
 
   {
     id: 'practice',
-    title: 'Practice Sites',
-    icon: '🏋️',
-    blurb: 'Free, open-source playgrounds. No sign-up, no paywall.',
+    title: 'Free Tools',
+    icon: '🧰',
+    blurb: 'Free, open-source practice sites and everyday tools. No sign-up, no paywall.',
     links: [
       {
-        title: 'All Practice Sites',
-        desc: 'Overview of every practice platform',
+        title: 'All Free Tools',
+        desc: 'Overview of every free tool and practice site',
         href: '/practice/',
         tags: ['hub', 'index'],
       },
@@ -704,6 +704,13 @@ export const linkGroups: LinkGroup[] = [
         href: 'https://github.com/gauravkhuraana/new-laptop-setup',
         external: true,
         tags: ['github', 'setup', 'scripts', 'repo'],
+      },
+      {
+        title: 'Virasat',
+        desc: "One record of your family's people, numbers and policies",
+        href: 'https://gauravkhurana.com/virasat/',
+        external: true,
+        tags: ['family', 'records', 'finance', 'tool'],
       },
     ],
   },

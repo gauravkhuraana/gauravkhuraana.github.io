@@ -465,12 +465,12 @@ const config: Config = {
         },
         {
           type: 'dropdown',
-          label: 'Practice',
+          label: 'Free Tools',
           position: 'left',
           items: [
             {
               to: '/practice',
-              label: 'All Practice Sites',
+              label: 'All Free Tools',
             },
             {
               type: 'html',
@@ -495,6 +495,10 @@ const config: Config = {
             {
               label: 'Migrate Laptop',
               href: 'https://github.com/gauravkhuraana/new-laptop-setup',
+            },
+            {
+              label: 'Virasat',
+              href: 'https://gauravkhurana.com/virasat/',
             },
           ],
         },
