@@ -1,0 +1,71 @@
+---
+sidebar_position: 7
+title: "Day 7: Automate and Share"
+description: "Day 7 of the API testing challenge: run your Postman collection from the command line with Newman, hunt for real API bugs and share your results."
+keywords: [newman postman, run postman collection command line, api bug report, api test automation, api testing portfolio, api testing day 7]
+image: /img/og/api-api-testing-challenge-day-7-automate-and-share-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+import {UDEMY_API_TESTING_URL, TOPMATE_API_TESTING_URL, TOPMATE_PROFILE_URL} from '@site/src/data/links';
+
+# Day 7: Automate and Share
+
+<ChallengeProgress day={7} />
+
+## Goal
+
+Run the whole week with one command, find a real bug, and show someone what you built.
+
+## Steps
+
+**1. Put your requests in order.** The `Payment flow` folder must come before `Negative tests`, because the negative tests reuse its data. Inside `Payment flow`, the order is: create user, create biller, create bill, get bill, pay, retry, refund.
+
+**2. Export the collection.** Open the collection's menu, choose **Export**, and save it as `api-challenge.json`.
+
+**3. Run it from the command line.** Install [Node.js](https://nodejs.org/) if you do not have it, then run this in the folder where you saved the file:
+
+```bash
+npx newman run api-challenge.json --delay-request 700
+```
+
+Newman is Postman's command-line runner. The 700 ms delay keeps you under the limit of 100 requests a minute. At the end you get a table of requests and assertions, passed and failed.
+
+This one command is what a build server runs to test an API after every change.
+
+**4. Go bug hunting.** This API has real defects. Explore these areas and compare what happens with what should happen:
+
+- What happens when the JSON in a `POST` body is cut off halfway?
+- Can you create a bill for more than its biller allows?
+- What happens when you pay a bill that is already paid?
+- After a refund, what is the status of the bill?
+
+**5. Write one bug report.** Keep it short:
+
+```text
+Title: what goes wrong, and where
+Steps: the exact request (method, URL, body)
+Expected: what should happen, and why
+Actual: the status code and response you got
+Impact: who is affected, and how badly
+```
+
+## Assertions to write
+
+Turn your bug into a test that checks the correct behaviour. It will fail today, and it will pass on the day someone fixes the bug. Keep it in a separate folder named `Known issues` so your main run stays green.
+
+## Check your work
+
+- Newman runs your collection with no failed assertions.
+- You have at least one clear bug report.
+- You have cleaned up where you can. Bills with payments cannot be deleted until those payments are refunded and deleted.
+
+## Go further
+
+You now have something better than a certificate: a working test suite. Put the exported collection and your bug report in a public GitHub repository, after checking that it contains only the demo credentials. Then post about it on LinkedIn and tag [Gaurav Khurana](https://www.linkedin.com/in/gauravkhuraana/).
+
+When you are ready for the next step:
+
+- **Prepare for interviews.** The API testing course covers the concepts behind this week, with interview questions and answers. It is on <a href={UDEMY_API_TESTING_URL} target="_blank" rel="noopener noreferrer">Udemy</a> and <a href={TOPMATE_API_TESTING_URL} target="_blank" rel="noopener noreferrer">Topmate</a>.
+- **Get personal guidance.** <a href={TOPMATE_PROFILE_URL} target="_blank" rel="noopener noreferrer">Book a 1:1 session</a> to plan your move into test automation.
+- **Keep practising for free.** Try the other [free practice tools](/practice/).

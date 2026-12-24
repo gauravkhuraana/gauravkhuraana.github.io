@@ -1,0 +1,106 @@
+---
+sidebar_position: 6
+title: "Day 6: Test a Payment Flow"
+description: "Day 6 of the API testing challenge: test a payment API end to end, including declined payments, safe retries with an idempotency key, and refunds."
+keywords: [payment api testing, idempotency key testing, refund api test, flaky api tests, end to end api testing, api testing day 6]
+image: /img/og/api-api-testing-challenge-day-6-payment-flow-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 6: Test a Payment Flow
+
+<ChallengeProgress day={6} />
+
+## Goal
+
+Pay your bill, survive a declined payment, retry without paying twice, and get a refund. No real money is involved.
+
+**Know this first:** about 1 in 10 payments is declined on purpose. The response is still `201`, because a payment record was created, but its `status` is `failed`. Your tests must handle both results.
+
+## Steps
+
+Add these to the `Payment flow` folder, after `Get bill`. Run the Day 4 requests first to get a fresh bill.
+
+**1. Pay the bill.** Name it `Pay bill`, `POST {{baseUrl}}/v1/payments`:
+
+```json
+{
+  "billId": "{{billId}}",
+  "amount": 750,
+  "paymentMethodType": "upi"
+}
+```
+
+Add a header `Idempotency-Key` with the value `{{payKey}}`, and create that value in the **Pre-request** script:
+
+```javascript
+pm.collectionVariables.set('payKey', pm.variables.replaceIn('{{$guid}}'));
+```
+
+**2. Retry safely.** Imagine your connection drops and you never see the answer. Did you pay? Duplicate the request, name it `Retry payment`, and remove its pre-request script so that it reuses the same key and body.
+
+The API recognises the key and returns the first payment again. The header `Idempotency-Replayed: true` proves that you were not charged twice.
+
+**3. Refund it.** Name it `Refund payment`, `POST {{baseUrl}}/v1/payments/{{paymentId}}/refund`:
+
+```json
+{
+  "reason": "Challenge practice"
+}
+```
+
+Only a completed payment can be refunded. If yours was declined, send `Pay bill` again.
+
+## Assertions to write
+
+In `Pay bill`, accept both results and try again after a decline:
+
+```javascript
+const payment = pm.response.json().data;
+
+pm.test('payment is recorded', () => {
+  pm.response.to.have.status(201);
+  pm.expect(payment.status).to.be.oneOf(['completed', 'failed']);
+});
+
+if (payment.status === 'failed') {
+  pm.test('decline gives a reason', () => {
+    pm.expect(payment.failure.code).to.eql('BANK_DECLINED');
+  });
+  pm.execution.setNextRequest('Pay bill');
+}
+
+pm.collectionVariables.set('paymentId', payment.id);
+```
+
+`setNextRequest` only works when you run the whole collection, which you will do tomorrow.
+
+In `Retry payment`:
+
+```javascript
+pm.test('retry returns the same payment', () => {
+  pm.expect(pm.response.headers.get('Idempotency-Replayed')).to.eql('true');
+  pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get('paymentId'));
+});
+```
+
+In `Refund payment`:
+
+```javascript
+pm.test('payment is refunded', () => {
+  pm.response.to.have.status(200);
+  pm.expect(pm.response.json().data.status).to.eql('refunded');
+});
+```
+
+## Check your work
+
+- The payment is completed, the retry returns the same payment id, and the refund succeeds.
+- You can explain why a payment API needs an idempotency key.
+
+## Go further
+
+- Pay `6000` against your biller, which allows at most `5000`. Which code do you get?
+- Reuse the same key with a different amount. Why is `409` a sensible answer?
+- Refund the same payment twice.
