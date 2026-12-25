@@ -114,7 +114,6 @@ export default function About(): ReactNode {
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content="https://gauravkhurana.com/about/" />
-        <meta property="og:image" content="https://gauravkhurana.com/img/gauravkhurana.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />

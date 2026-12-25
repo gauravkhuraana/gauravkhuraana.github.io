@@ -25,6 +25,22 @@
   flex-shrink: 0;
 }
 
+.heroPhotoLink {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+}
+
+.heroPhotoLink:hover {
+  opacity: 0.85;
+}
+
+.heroPhotoLink:focus-visible {
+  outline: 3px solid #fff8c5;
+  outline-offset: 3px;
+}
+
 .heroText {
   flex: 1;
 }
