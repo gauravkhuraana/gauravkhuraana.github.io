@@ -352,6 +352,12 @@ export const linkGroups: LinkGroup[] = [
         tags: ['rest', 'basics', 'learn'],
       },
       {
+        title: '7-Day API Testing Challenge',
+        desc: 'Free daily exercises on a live API, from first request to automated suite',
+        href: '/docs/API/api-testing-challenge/',
+        tags: ['challenge', 'postman', 'newman', 'practice', 'beginner'],
+      },
+      {
         title: 'HTTP Status Codes Cheat Sheet',
         desc: 'Quick reference for every status code you will meet',
         href: '/docs/API/HTTP-Status-Codes/',

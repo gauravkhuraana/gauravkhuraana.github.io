@@ -1,0 +1,106 @@
+---
+sidebar_position: 4
+title: "Day 4: Create Data and Chain Requests"
+description: "Day 4 of the API testing challenge: create a user, biller and bill with POST requests, and pass ids between requests with Postman variables."
+keywords: [postman request chaining, postman variables, post request testing, 201 created, api test data, api testing day 4]
+image: /img/og/api-api-testing-challenge-day-4-create-and-chain-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 4: Create Data and Chain Requests
+
+<ChallengeProgress day={4} />
+
+## Goal
+
+Create your own user, biller and bill, with each request using the result of the one before. This is called chaining.
+
+Remember that this API is public. Use the invented details below, never real ones.
+
+## Steps
+
+Keep these requests in a folder named `Payment flow`, in this order. Each one is a `POST` with a **raw JSON** body and your API key.
+
+**1. Create a user.** Name it `Create user`, URL `{{baseUrl}}/v1/users`. Every email must be unique, so make one in the **Pre-request** script:
+
+```javascript
+pm.collectionVariables.set('email', `tester${Date.now()}@example.com`);
+```
+
+Body:
+
+```json
+{
+  "email": "{{email}}",
+  "firstName": "Asha",
+  "lastName": "Tester"
+}
+```
+
+**2. Create a biller.** Name it `Create biller`, URL `{{baseUrl}}/v1/billers`:
+
+```json
+{
+  "name": "challenge-{{$timestamp}}",
+  "displayName": "Challenge Power",
+  "category": "electricity",
+  "minAmount": 10,
+  "maxAmount": 5000
+}
+```
+
+`{{$timestamp}}` is a built-in Postman value that changes every second.
+
+**3. Create a bill.** Name it `Create bill`, URL `{{baseUrl}}/v1/bills`:
+
+```json
+{
+  "userId": "{{userId}}",
+  "billerId": "{{billerId}}",
+  "customerIdentifier": "CUST1001",
+  "amount": 750,
+  "dueDate": "2030-01-31"
+}
+```
+
+**4. Read it back.** Add a `GET` request named `Get bill` to `{{baseUrl}}/v1/bills/{{billId}}`.
+
+## Assertions to write
+
+Creating something should return `201 Created`, not `200`. Add this **Post-response** script to `Create user`:
+
+```javascript
+pm.test('user is created', () => {
+  pm.response.to.have.status(201);
+  pm.expect(pm.response.json().data.email).to.eql(pm.collectionVariables.get('email'));
+});
+
+pm.collectionVariables.set('userId', pm.response.json().data.id);
+```
+
+Do the same for the biller (save `billerId`) and the bill (save `billId`).
+
+In `Get bill`, prove the bill was really saved:
+
+```javascript
+pm.test('bill was saved correctly', () => {
+  const bill = pm.response.json().data;
+  pm.expect(bill.userId).to.eql(pm.collectionVariables.get('userId'));
+  pm.expect(bill.amount.value).to.eql(750);
+  pm.expect(bill.status).to.eql('pending');
+});
+```
+
+Did you notice? You send `amount` as a number, but it comes back as an object with `value` and `currency`. Reading the response carefully is half of API testing.
+
+## Check your work
+
+- Three requests return `201`, and `Get bill` returns `200`.
+- The collection's **Variables** tab shows your `userId`, `billerId` and `billId`.
+- Send all four again in order. They still pass, because they create fresh data each time.
+
+## Go further
+
+- A `201` response includes a `Location` header. Check that it points to your new bill.
+- Send `PATCH {{baseUrl}}/v1/bills/{{billId}}` with `{"nickname": "Home power"}`, then check that the amount did not change.

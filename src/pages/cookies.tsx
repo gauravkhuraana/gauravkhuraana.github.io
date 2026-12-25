@@ -30,7 +30,13 @@ const sections: LegalSection[] = [
           other websites.
         </p>
         <p>
-          Your browser keeps this preference until you clear site data or change the selection.
+          If you mark a day complete in the{' '}
+          <Link to="/docs/API/api-testing-challenge/">7-Day API Testing Challenge</Link>, the list of
+          completed days is also saved in local storage so you can pick up where you left off. It is
+          not linked to your name or email.
+        </p>
+        <p>
+          Your browser keeps these values until you clear site data or change them.
         </p>
       </>
     ),
@@ -47,8 +53,8 @@ const sections: LegalSection[] = [
         </p>
         <p>
           What is recorded stays aggregated and non-identifying: the page visited, the referring
-          site, and general device and country information. If you would still rather not be
-          counted, a content blocker or privacy extension will stop the script from loading.
+          site, general device and country information, and actions such as marking a challenge day
+          complete. If you would still rather not be counted, a content blocker or privacy extension will stop the script from loading.
         </p>
       </>
     ),
@@ -81,8 +87,8 @@ const sections: LegalSection[] = [
           storage may cause preferences or third-party forms to stop working as expected.
         </p>
         <p>
-          Clearing this site's data removes the saved theme preference, so the site returns to its
-          default appearance on your next visit.
+          Clearing this site's data removes the saved theme preference and any challenge progress, so
+          the site returns to its default appearance and the challenge starts again from day 1.
         </p>
       </>
     ),
@@ -110,7 +116,7 @@ export default function CookiePolicy(): React.JSX.Element {
     <LegalPage
       title="Cookie Policy"
       description="How gauravkhurana.com handles cookies, local storage, cookieless analytics, and third-party services."
-      lastUpdated="31 July 2026"
+      lastUpdated="24 December 2026"
       sections={sections}
     />
   );

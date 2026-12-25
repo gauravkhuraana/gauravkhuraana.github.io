@@ -1,0 +1,82 @@
+---
+sidebar_position: 1
+title: "Day 1: First API Requests"
+description: "Day 1 of the API testing challenge: send your first GET requests in Postman, read a JSON response and see what happens without an API key."
+keywords: [first api request, postman get request, read json response, 401 unauthorized, api testing day 1]
+image: /img/og/api-api-testing-challenge-day-1-first-requests-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 1: First API Requests
+
+<ChallengeProgress day={1} />
+
+## Goal
+
+Send three requests and explain every part of the response: status code, headers and body.
+
+You need the collection from the [setup steps](/docs/API/api-testing-challenge/).
+
+## Steps
+
+**1. Check that the API is alive.** Add a request named `Health check` with method `GET` and this URL, then select **Send**:
+
+```text
+{{baseUrl}}/health
+```
+
+You should get `200 OK`. The `200` is the status code, and it means the request worked.
+
+**2. Ask for billers without a key.** Add a request named `Billers without key`:
+
+```text
+{{baseUrl}}/v1/billers
+```
+
+This time you get `401 Unauthorized`. The API is asking who you are. Look at `error.code` in the body: it says `MISSING_AUTHENTICATION`.
+
+**3. Send the key.** Duplicate the request and name it `List billers`. In the **Headers** tab add:
+
+| Key | Value |
+|---|---|
+| `X-API-Key` | `{{apiKey}}` |
+
+Send it again. You now get `200 OK` and a list of billers.
+
+**4. Read the response.** Find these three parts:
+
+- `success` tells you whether the call worked.
+- `data` holds the billers you asked for.
+- `meta` holds information about the response, such as page numbers.
+
+Prefer the command line? This does the same as step 3:
+
+```bash
+curl -i -H "X-API-Key: demo-api-key-123" \
+  "https://billpay-api.gauravkhurana-practice-api.workers.dev/v1/billers"
+```
+
+## Assertions to write
+
+An assertion is a check the computer does for you. In the `List billers` request, open **Scripts**, then **Post-response**, and add:
+
+```javascript
+pm.test('status is 200', () => {
+  pm.response.to.have.status(200);
+});
+```
+
+Send the request again and open **Test Results**. You should see one pass.
+
+Now add the same check to `Billers without key`, but expect `401`. A test that expects an error is still a passing test when the error arrives.
+
+## Check your work
+
+- You have three saved requests.
+- `Health check` and `List billers` return `200`.
+- `Billers without key` returns `401`, and its test passes.
+
+## Go further
+
+Look up three codes you have not met yet in the [HTTP status codes guide](/docs/API/HTTP-Status-Codes/). Then request `{{baseUrl}}/v1/simulate/status/418` with your API key and see what comes back.

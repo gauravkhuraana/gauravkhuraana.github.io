@@ -1,0 +1,101 @@
+---
+sidebar_position: 3
+title: "Day 3: Read Data and Write Assertions"
+description: "Day 3 of the API testing challenge: test pagination, filters and sorting, and write Postman assertions on the body, headers and response time."
+keywords: [postman assertions, api pagination testing, api filter testing, api sorting, response header tests, api testing day 3]
+image: /img/og/api-api-testing-challenge-day-3-read-and-assert-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 3: Read Data and Write Assertions
+
+<ChallengeProgress day={3} />
+
+## Goal
+
+Write checks that stay correct even though the data changes every day.
+
+## Steps
+
+Send the `X-API-Key` header with every request today. To avoid adding it each time, open the collection's **Authorization** tab, set the API key there, and choose **Inherit auth from parent** in new requests.
+
+**1. Pagination.** Name it `Bills - page 2`:
+
+```text
+{{baseUrl}}/v1/bills?page=2&limit=5
+```
+
+Find `meta.pagination`. It tells you the current page, the total and whether there is a next page.
+
+**2. Filter.** Name it `Bills - paid only`:
+
+```text
+{{baseUrl}}/v1/bills?status=paid&limit=10
+```
+
+**3. Sort.** Name it `Bills - lowest first`:
+
+```text
+{{baseUrl}}/v1/bills?sort=amount&limit=10
+```
+
+Change it to `sort=-amount` to see the highest first.
+
+**4. Headers.** Open the **Headers** tab of any response. Find `X-Total-Count` and `X-RateLimit-Remaining`. The second one counts down as you send requests.
+
+## Assertions to write
+
+You cannot check for a specific bill, because someone may change it. Check rules that must always be true instead.
+
+For `Bills - page 2`:
+
+```javascript
+const body = pm.response.json();
+
+pm.test('returns at most 5 bills', () => {
+  pm.expect(body.data).to.be.an('array');
+  pm.expect(body.data.length).to.be.at.most(5);
+});
+
+pm.test('reports the right page', () => {
+  pm.expect(body.meta.pagination.page).to.eql(2);
+  pm.expect(body.meta.pagination.limit).to.eql(5);
+});
+
+pm.test('header and body agree on the total', () => {
+  const total = Number(pm.response.headers.get('X-Total-Count'));
+  pm.expect(total).to.eql(body.meta.pagination.total);
+});
+```
+
+For `Bills - paid only`:
+
+```javascript
+pm.test('every bill is paid', () => {
+  pm.response.json().data.forEach((bill) => {
+    pm.expect(bill.status).to.eql('paid');
+  });
+});
+```
+
+For `Bills - lowest first`:
+
+```javascript
+pm.test('amounts go from low to high', () => {
+  const amounts = pm.response.json().data.map((bill) => bill.amount.value);
+  const sorted = [...amounts].sort((a, b) => a - b);
+  pm.expect(amounts).to.eql(sorted);
+});
+```
+
+## Check your work
+
+- All three requests pass their tests.
+- Change `eql('paid')` to `eql('pending')` and confirm the test fails. A test you have never seen fail is not yet a test you can trust. Change it back.
+
+## Go further
+
+- Ask for `page=0` and `limit=1000`. What does the API do? Is that what you would expect?
+- Add a response time check: `pm.expect(pm.response.responseTime).to.be.below(2000);`
+- Find more examples in the [Postman assertions guide](/docs/API/postman-assertions/).

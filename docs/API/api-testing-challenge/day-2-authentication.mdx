@@ -1,0 +1,82 @@
+---
+sidebar_position: 2
+title: "Day 2: API Authentication"
+description: "Day 2 of the API testing challenge: test API key, bearer token and basic authentication in Postman, then check that wrong credentials are rejected."
+keywords: [api authentication testing, bearer token postman, basic auth, api key testing, api testing day 2]
+image: /img/og/api-api-testing-challenge-day-2-authentication-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 2: API Authentication
+
+<ChallengeProgress day={2} />
+
+## Goal
+
+Open the same door with three different keys, then prove that a wrong key does not work.
+
+## Steps
+
+All the requests today are `GET {{baseUrl}}/v1/billers?limit=1`. Only the authentication changes. Set it in the **Authorization** tab and leave out the `X-API-Key` header unless a step asks for it.
+
+**1. API key.** Name it `Auth - API key`. Choose type **API Key**, key `X-API-Key`, value `{{apiKey}}`, added to **Header**. Expect `200`.
+
+**2. Get a token.** Add a `POST` request named `Get token` to `{{baseUrl}}/oauth/token`. Under **Body**, choose **raw** and **JSON**, then enter:
+
+```json
+{
+  "grant_type": "client_credentials",
+  "client_id": "demo-client",
+  "client_secret": "demo-secret-789"
+}
+```
+
+The response contains `access_token` and `expires_in`. Real apps ask for a token first, use it for a while, then ask for a new one.
+
+**3. Save the token.** In the **Post-response** script of `Get token`, add:
+
+```javascript
+pm.collectionVariables.set('token', pm.response.json().access_token);
+```
+
+Send the request. The token is now stored in your collection.
+
+**4. Bearer token.** Name it `Auth - Bearer`. Choose type **Bearer Token** and enter `{{token}}`. Expect `200`.
+
+**5. Basic auth.** Name it `Auth - Basic`. Choose type **Basic Auth**, username `demo`, password `password123`. Expect `200`.
+
+**6. Now break it.** Duplicate each of the three requests and use a wrong value. All three return `401`, but the error code differs:
+
+| Wrong value | `error.code` |
+|---|---|
+| API key | `INVALID_API_KEY` |
+| Bearer token | `INVALID_TOKEN` |
+| Password | `INVALID_CREDENTIALS` |
+
+## Assertions to write
+
+Add this to your wrong API key request, then adapt it for the other two:
+
+```javascript
+pm.test('wrong key is rejected', () => {
+  pm.response.to.have.status(401);
+  pm.expect(pm.response.json().error.code).to.eql('INVALID_API_KEY');
+});
+
+pm.test('no data is leaked', () => {
+  pm.expect(pm.response.json()).to.not.have.property('data');
+});
+```
+
+The second test matters more than it looks. A rejected request must never include the data it was refusing to show.
+
+## Check your work
+
+- Three requests with valid credentials return `200`.
+- Three with wrong credentials return `401` with the right error code.
+- You can explain the difference between a missing key (Day 1) and a wrong key (today).
+
+## Go further
+
+Basic auth looks scrambled in the request, but it is only encoded, not encrypted. Copy the value after `Basic` from the request headers in the Postman console and decode it with any Base64 decoder. That is why basic auth should only ever be used over HTTPS.
