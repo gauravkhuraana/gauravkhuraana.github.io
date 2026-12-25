@@ -3,8 +3,8 @@ title: New default link preview, and links to the About page from the home page
 branch: content/site-default-cover
 author: claude-opus-5-6 for Gaurav
 risk: high
-status: draft
-approved_by:
+status: approved
+approved_by: udzialMeansShare
 ---
 
 ## Goal
