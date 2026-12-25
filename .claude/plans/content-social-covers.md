@@ -3,8 +3,8 @@ title: Use 15 new playlist covers as link previews on their matching pages
 branch: content/social-covers
 author: claude-opus-5-6 for Gaurav
 risk: medium
-status: draft
-approved_by:
+status: approved
+approved_by: udzialMeansShare
 ---
 
 ## Goal
