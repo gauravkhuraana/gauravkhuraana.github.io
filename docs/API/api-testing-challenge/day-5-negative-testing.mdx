@@ -1,0 +1,79 @@
+---
+sidebar_position: 5
+title: "Day 5: Negative API Testing"
+description: "Day 5 of the API testing challenge: trigger 400, 403, 404, 405 and 409 errors on purpose and check that the API explains each problem clearly."
+keywords: [negative api testing, 400 vs 404, 409 conflict, api error handling, api validation testing, api testing day 5]
+image: /img/og/api-api-testing-challenge-day-5-negative-testing-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# Day 5: Negative API Testing
+
+<ChallengeProgress day={5} />
+
+## Goal
+
+Send bad requests on purpose, and check that the API refuses them with the right code and a helpful message.
+
+Run your Day 4 requests first, so that `email`, `userId` and `billerId` are fresh.
+
+## Steps
+
+Create a folder named `Negative tests` and add one request for each row. Use your API key for all of them.
+
+| Name | Request | Expect |
+|---|---|---|
+| `Unknown biller` | `GET {{baseUrl}}/v1/billers/biller-xyz-999` | `404` |
+| `Restricted bill` | `GET {{baseUrl}}/v1/bills/restricted-xyz` | `403` |
+| `Empty bill` | `POST {{baseUrl}}/v1/bills` with body `{}` | `400` |
+| `Negative amount` | `POST {{baseUrl}}/v1/bills` with your Day 4 bill, but `"amount": -5` | `400` |
+| `Duplicate user` | `POST {{baseUrl}}/v1/users` with `"email": "{{email}}"` and `"firstName": "Asha"` | `409` |
+| `Wrong method` | `PUT {{baseUrl}}/v1/billers` with body `{}` | `405` |
+
+These codes are easy to mix up:
+
+- `400` means the request itself is wrong. Fix it before sending it again.
+- `401` means the API does not know who you are.
+- `403` means it knows who you are, but you are not allowed.
+- `404` means the thing does not exist.
+- `409` means the request is fine, but it clashes with existing data.
+
+## Assertions to write
+
+Do not stop at the status code. A good error also tells the caller what to fix. For `Empty bill`:
+
+```javascript
+const error = pm.response.json().error;
+
+pm.test('bill is rejected', () => {
+  pm.response.to.have.status(400);
+  pm.expect(error.code).to.eql('VALIDATION_ERROR');
+});
+
+pm.test('every missing field is named', () => {
+  const fields = error.details.map((detail) => detail.field);
+  pm.expect(fields).to.include.members([
+    'userId', 'billerId', 'customerIdentifier', 'amount',
+  ]);
+});
+```
+
+For the other requests, check the status and `error.code`:
+
+| Name | `error.code` |
+|---|---|
+| `Unknown biller` | `NOT_FOUND` |
+| `Restricted bill` | `FORBIDDEN` |
+| `Negative amount` | `VALIDATION_ERROR` |
+| `Duplicate user` | `CONFLICT` |
+| `Wrong method` | `METHOD_NOT_ALLOWED` |
+
+## Check your work
+
+- All six requests return the expected error, and all their tests pass.
+- You can explain `401` and `403` to a friend without looking.
+
+## Go further
+
+Try to break the bill amount in ways that are not in the table: text instead of a number, zero, a huge number, or many decimal places. Write down anything that surprises you. You will need those notes on Day 7.

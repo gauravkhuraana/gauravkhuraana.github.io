@@ -1,0 +1,57 @@
+---
+sidebar_position: 0
+title: "7-Day API Testing Challenge"
+description: "A free 7-day API testing challenge for beginners. Practice on a live API with Postman, 20 to 30 minutes a day, and finish with an automated test suite."
+keywords: [api testing challenge, learn api testing, postman practice, api testing for beginners, rest api practice, free api testing course]
+image: /img/og/api-api-testing-challenge-index-og.png
+---
+
+import ChallengeProgress from '@site/src/components/ChallengeProgress';
+
+# 7-Day API Testing Challenge
+
+Learn API testing by doing it. Spend 20 to 30 minutes a day on a live practice API, and finish the week with a test suite you built yourself and can run from the command line.
+
+It is free, there is no sign-up, and you do not need coding experience. The short scripts are explained as you go.
+
+<ChallengeProgress />
+
+## What you will build
+
+You will test a Bill Payment API that behaves like a real product: it has users, billers, bills, payments and refunds.
+
+| Day | Topic | By the end you can |
+|---|---|---|
+| 1 | First requests | Send a request and read the response |
+| 2 | Authentication | Use an API key, bearer token and basic auth |
+| 3 | Read and assert | Write automatic checks on data and headers |
+| 4 | Create and chain | Pass data from one request to the next |
+| 5 | Negative testing | Prove the API rejects bad input properly |
+| 6 | Payment flow | Test declines, safe retries and refunds |
+| 7 | Automate and share | Run everything with one command and report bugs |
+
+## Set up before Day 1
+
+1. Install [Postman](https://www.postman.com/downloads/), or use any API client you already like.
+2. Create a collection called `API Challenge`.
+3. Open the collection's **Variables** tab and add these two variables:
+
+| Variable | Value |
+|---|---|
+| `baseUrl` | `https://billpay-api.gauravkhurana-practice-api.workers.dev` |
+| `apiKey` | `demo-api-key-123` |
+
+These are public practice credentials, so they are safe to use here. Never save real keys in a collection you plan to share.
+
+Keep the [API documentation](https://gauravkhurana.com/practise-api) open in another tab. You will use it every day.
+
+## Rules for a shared API
+
+- **Everything you send is public.** Never enter a real name, email, phone number or card number. Use invented details and `example.com` email addresses.
+- **Other learners change the data too.** Do not expect a specific biller or bill to stay the same. From Day 4 you will create your own.
+- **There is a limit of 100 requests a minute.** If you get a `429` response, wait a minute and try again.
+- **Only change records you created.** Someone else may be using the others.
+
+## Is the API running?
+
+Open [the health check](https://billpay-api.gauravkhurana-practice-api.workers.dev/health) in your browser. If you see `"status":"healthy"`, you are ready for [Day 1](/docs/API/api-testing-challenge/day-1-first-requests/).

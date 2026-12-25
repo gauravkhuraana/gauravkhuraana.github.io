@@ -102,6 +102,18 @@ export const linkGroups: LinkGroup[] = [
         tags: ['roadmap', 'learning path', 'sdet'],
       },
       {
+        title: 'AI A to Z',
+        desc: 'AI basics explained one idea at a time, in under 10 minutes each',
+        href: '/docs/AI/ai-a-to-z/',
+        tags: ['basics', 'beginner', 'tokens', 'context window', 'temperature', 'video'],
+      },
+      {
+        title: 'Claude AI Tutorials',
+        desc: 'Claude Duet, artifacts and free courses, shown with real examples',
+        href: '/docs/AI/claude/',
+        tags: ['claude', 'duet', 'artifacts', 'no-code', 'academy', 'video'],
+      },
+      {
         title: 'Prompt Library',
         desc: 'Ready-to-use AI prompts for testing, automation and QA work',
         href: '/docs/AI/prompt-library/',
@@ -352,6 +364,12 @@ export const linkGroups: LinkGroup[] = [
         tags: ['rest', 'basics', 'learn'],
       },
       {
+        title: '7-Day API Testing Challenge',
+        desc: 'Free daily exercises on a live API, from first request to automated suite',
+        href: '/docs/API/api-testing-challenge/',
+        tags: ['challenge', 'postman', 'newman', 'practice', 'beginner'],
+      },
+      {
         title: 'HTTP Status Codes Cheat Sheet',
         desc: 'Quick reference for every status code you will meet',
         href: '/docs/API/HTTP-Status-Codes/',
@@ -526,6 +544,12 @@ export const linkGroups: LinkGroup[] = [
         desc: 'Why layoffs happen, beyond the press release',
         href: '/docs/IndustryInsights/layoffs-reasons/',
         tags: ['layoffs', 'industry', 'jobs'],
+      },
+      {
+        title: "AI Won't Take Your Job. This One App Might",
+        desc: 'A 2027 prediction on AI replacing everyday apps, and what to learn now',
+        href: '/docs/IndustryInsights/ai-replacing-apps/',
+        tags: ['ai', 'jobs', 'future of work', 'prediction'],
       },
       {
         title: 'Performance Testing & JMeter Skills',

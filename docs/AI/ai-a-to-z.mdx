@@ -1,11 +1,11 @@
 ---
 title: "AI A to Z: AI Basics in Under 10 Minutes"
-description: Learn AI basics from A to Z with short videos under 10 minutes each. Start with how AI tokens work and why AI can't count the R's in strawberry. New episodes added regularly.
+description: Learn AI basics from A to Z with short videos under 10 minutes each. Covers AI tokens, the context window and temperature so far. New episodes added regularly.
 sidebar_label: AI A to Z
 sidebar_position: 1.5
 image: /img/og/ai-ai-a-to-z-og.png
-keywords: [ai basics, ai for beginners, ai a to z, ai tokens explained, what are tokens in ai, llm basics, strawberry r count, ai fundamentals, learn ai]
-tags: [ai, ai-basics, llm, beginners, tokens, video-series]
+keywords: [ai basics, ai for beginners, ai a to z, ai tokens explained, what are tokens in ai, llm basics, strawberry r count, context window explained, context rot, ai temperature explained, llm temperature, ai fundamentals, learn ai]
+tags: [ai, ai-basics, llm, beginners, tokens, context-window, temperature, video-series]
 ---
 
 import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
@@ -21,7 +21,9 @@ New episodes are added to this page as they are released, so bookmark it and com
 ## 📋 Table of Contents
 
 1. [AI Tokens Explained: Why AI Can't Count R's in Strawberry](#1-ai-tokens-explained)
-2. [What's Next](#whats-next)
+2. [What Is a Context Window in LLMs?](#2-context-window)
+3. [AI Temperature Explained: Why ChatGPT Gives Different Answers](#3-ai-temperature)
+4. [What's Next](#whats-next)
 
 ---
 
@@ -32,6 +34,28 @@ AI models don't read words letter by letter. They read **tokens**, chunks of tex
 <YouTubeEmbed
   videoId="DwcyoAqOWj0"
   title="AI Tokens Explained: Why AI Can't Count R's in Strawberry - EP1"
+/>
+
+---
+
+## 2. What Is a Context Window in LLMs? {#2-context-window}
+
+ChatGPT and Claude don't really remember you. For every reply they reread the whole conversation, and the **context window** is the desk that all of it has to fit on. This episode shows live token counts in Google AI Studio and GitHub Copilot, explains why long chats get unreliable (**context rot**), and covers what happens when the desk is full. It ends with what testers should check, such as whether the AI still follows your rules at turn 40.
+
+<YouTubeEmbed
+  videoId="kh5PwDKZ3WY"
+  title="What Is a Context Window in LLMs? Explained Simply - Ep 2"
+/>
+
+---
+
+## 3. AI Temperature Explained: Why ChatGPT Gives Different Answers {#3-ai-temperature}
+
+Ask the same question twice and you can get two different answers. **Temperature** is the main reason: it controls how adventurous the AI is when it picks the next word. See low and high temperature live in [Transformer Explainer](https://poloclub.github.io/transformer-explainer/), Google AI Studio and LM Studio, and learn why even temperature 0 doesn't guarantee the same answer. For testers, there is a checklist for output that changes on every run, where a plain `assertEquals` won't work.
+
+<YouTubeEmbed
+  videoId="D-Mp0iUgRZE"
+  title="AI Temperature Explained: Why ChatGPT Gives Different Answers - Ep3"
 />
 
 ---
