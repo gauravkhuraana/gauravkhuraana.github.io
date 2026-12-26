@@ -308,8 +308,8 @@ const config: Config = {
       theme: {light: 'neutral', dark: 'dark'},
       options: {},
     },
-    // Branded 1200x630 default social card (regenerate: node scripts/generate-default-og.mjs)
-    image: 'img/og/default-og.png',
+    // Default 1200x630 link preview for pages without their own image (same style as the playlist covers)
+    image: 'img/covers/site-default-cover.png',
     metadata: [
       {name: 'description', content: 'Expert insights on software testing, test automation, DevOps, and AI tools. Learn automation frameworks, testing strategies, and career guidance from an experienced QA professional.'},
       {name: 'viewport', content: 'width=device-width, initial-scale=1.0'},

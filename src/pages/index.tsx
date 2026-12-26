@@ -60,17 +60,26 @@ function CompactHero() {
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <div className={styles.heroRow}>
-          <picture>
-            <source srcSet="/img/gauravkhurana-optimized.webp" type="image/webp" />
-            <img
-              src="/img/gauravkhurana-optimized.jpg"
-              alt="Gaurav Khurana"
-              className={styles.heroPhoto}
-              width={80}
-              height={80}
-              loading="eager"
-            />
-          </picture>
+          <Link
+            to="/about/"
+            className={styles.heroPhotoLink}
+            aria-label="About Gaurav Khurana"
+            data-analytics-event="hero_cta_click"
+            data-analytics-label="About (photo)"
+            data-analytics-location="homepage_hero"
+          >
+            <picture>
+              <source srcSet="/img/gauravkhurana-optimized.webp" type="image/webp" />
+              <img
+                src="/img/gauravkhurana-optimized.jpg"
+                alt="Gaurav Khurana"
+                className={styles.heroPhoto}
+                width={80}
+                height={80}
+                loading="eager"
+              />
+            </picture>
+          </Link>
           <div className={styles.heroText}>
             <Heading as="h1" className={styles.heroTitle}>
               Sharing is Caring
@@ -96,6 +105,15 @@ function CompactHero() {
                 data-analytics-location="homepage_hero"
               >
                 Book 1:1 Mentorship
+              </Link>
+              <Link
+                to="/about/"
+                className={styles.heroCtaSecondary}
+                data-analytics-event="hero_cta_click"
+                data-analytics-label="About Me"
+                data-analytics-location="homepage_hero"
+              >
+                About Me
               </Link>
             </div>
           </div>
@@ -173,6 +191,15 @@ const highlights: Highlight[] = [
     accent: 'purple',
     external: true,
     analyticsEvent: 'course_cta_click',
+  },
+  {
+    icon: '👋',
+    title: 'About Gaurav',
+    desc: 'Conference talks, hackathon wins, recognition and certifications.',
+    link: '/about/',
+    cta: 'Know More',
+    accent: 'blue',
+    analyticsEvent: 'about_cta_click',
   },
 ];
 
