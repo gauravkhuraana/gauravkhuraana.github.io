@@ -1,9 +1,9 @@
 ---
 title: AI Roadmap for SDETs
-description: A phase-by-phase AI learning roadmap for SDETs and automation testers — from LLM foundations to agents, MCP, and AI testing — with a 13-week fast-track plan.
+description: A phase-by-phase AI roadmap for SDETs and testers — Python, LLMs, RAG, agents, MCP, AI testing and a capstone project, with a 13-week fast-track plan.
 sidebar_position: 1
 image: /img/og/ai-sdet-ai-roadmap-og.png
-keywords: [ai roadmap for sdet, ai for testers, llm testing, ai testing roadmap, sdet skills, prompt engineering, rag, agents, mcp, promptfoo, deepeval]
+keywords: [ai roadmap for sdet, ai for testers, llm testing, ai testing roadmap, sdet skills, python for testers, prompt engineering, rag, agents, mcp, ai test automation, self-healing tests, ai api testing, promptfoo, deepeval]
 tags: [ai, sdet, roadmap, llm, ai-testing, agents, mcp, rag]
 ---
 
@@ -11,32 +11,46 @@ tags: [ai, sdet, roadmap, llm, ai-testing, agents, mcp, rag]
 
 A phase-by-phase path from "I use ChatGPT sometimes" to **testing AI systems professionally** — the single biggest differentiator for a test engineer today.
 
-The roadmap has 20 phases. Phases marked **★ Core** are the ones that set an SDET apart; phases marked *Optional* are good to know but safe to skim. The [13-week fast-track plan](#13-week-fast-track-plan) below shows how to cover it all in about 3 months alongside a full-time job.
+The roadmap has 25 phases. Phases marked **★ Core** are the ones that set an SDET apart; phases marked *Optional* are good to know but safe to skim. The [13-week fast-track plan](#13-week-fast-track-plan) below covers the main path in about 3 months alongside a full-time job. Add some Python prep before it if you need it, and a two to three week capstone after it.
+
+## 🎯 Who This Is For
+
+SDETs, automation testers, QA leads, and anyone in testing who wants to move into AI quality work.
+
+- **What helps to know first:** Basic programming in any language, how an API request works, and some test automation. No AI experience is needed.
+- **New to Python, APIs, or SQL?** Start at [Phase 0](#phase-0). The basics are enough to begin Week 1; you can pick up the rest as you go.
+- **Already comfortable with all three?** Skip straight to [Phase 1](#phase-1).
+- **Short on time?** Do Phases 1, 3, 5 and 6 for the foundations, then focus on the ★ Core phases.
 
 ## 📊 Roadmap at a Glance
 
 | Phase | Focus Area | Track | Week | Key Tools |
 |-------|-----------|-------|------|-----------|
+| [🟢 0 — Python, API and SQL Basics](#phase-0) | Code other people can run | | Before 1 | Python, pytest, httpx, SQLite |
 | [🟢 1 — Foundations](#phase-1) | How LLMs actually work | | 1 | Model playground, tokenizer viewer |
 | [🟡 2 — AI-assisted Coding](#phase-2) | Prompt engineering + test generation | | 2 | GitHub Copilot, Cursor, Claude Code |
 | [🟡 2.1 — Multi-LLM Usage](#phase-2-1) | Know each model's edges | | 2 | Claude, ChatGPT, Gemini |
-| [🟠 3 — LLM APIs](#phase-3) | From user to builder | | 3 | OpenAI, Azure OpenAI, Anthropic API |
+| [🟠 3 — LLM APIs](#phase-3) | From user to builder | | 3 | OpenAI, Azure OpenAI, Anthropic, Gemini APIs |
 | [🔵 4 — Local Models](#phase-4) | Cost + privacy track | Optional | 5* | Ollama, LM Studio, Gemma |
 | [🟣 5 — RAG](#phase-5) | Grounding AI in your data | | 4 | LangChain, LlamaIndex |
 | [🟣 5.1 — Vector DB](#phase-5-1) | Similarity search | | 5 | FAISS, Pinecone, Chroma |
 | [🔴 6 — Agents](#phase-6) | Tool calling + planning loops | | 6 | LangGraph |
 | [🔴 6.1 — Agent Frameworks](#phase-6-1) | Multi-agent systems | | 7 | Microsoft Agent Framework, CrewAI |
 | [⚫ 6.2 — Agent Testing](#phase-6-2) | Evaluating agentic systems | ★ Core | 7 | DeepEval, Power CAT Copilot Studio Kit |
+| [🔵 6.3 — Low-code AI Workflows](#phase-6-3) | Agents without much code | Optional | 7* | Langflow, n8n |
 | [⚫ 7 — MCP + A2A](#phase-7) | The integration standard | ★ Core | 8 | MCP, A2A |
 | [🟤 8 — AI IDE Ecosystem](#phase-8) | AI-native dev workflow | | 9 | Cursor, Windsurf, Claude Code |
+| [⚫ 8.1 — AI in UI Automation](#phase-8-1) | Locators, healing, flaky tests | ★ Core | 9 | Playwright, Playwright MCP, Selenium, Stagehand |
+| [⚫ 8.2 — AI for API Testing](#phase-8-2) | From API spec to trusted tests | ★ Core | 9 | OpenAPI, Postman, REST Assured, Playwright |
 | [⚫ 9 — AI Testing](#phase-9) | Your biggest differentiator | ★ Core | 10 | Promptfoo, DeepEval, RAGAS |
 | [⚫ 9.1 — Adversarial / Red-Team](#phase-9-1) | Break it before they do | ★ Core | 11 | Promptfoo red-team, Garak, PyRIT |
 | [⚫ 9.2 — Non-Determinism in Test Design](#phase-9-2) | Stable tests for fuzzy outputs | ★ Core | 11 | DeepEval, Promptfoo assertions |
 | [⚫ 9.3 — Observability](#phase-9-3) | See what the AI actually did | | 12 | Langfuse, LangSmith, Braintrust, Arize Phoenix |
 | [⚫ 9.4 — Guardrails](#phase-9-4) | Production readiness | | 12 | Guardrails AI, JSON Schema |
 | [🔵 10 — Performance & Cost](#phase-10) | Token economics | | 13 | Provider usage dashboards, tiktoken |
-| [🟢 11 — Deployment](#phase-11) | Make it usable | Optional | 13* | Docker, Azure, Serverless |
+| [🟢 11 — Deployment](#phase-11) | Make it usable | Optional | 13* | FastAPI, Docker, Azure, Serverless |
 | [🟤 12 — Advanced](#phase-12) | Awareness only | Optional | 13* | OpenAI fine-tuning API, Hugging Face PEFT |
+| [⚫ 13 — Capstone](#phase-13) | One project that proves it all | ★ Core | After 13 | Playwright, DeepEval, GitHub Actions |
 
 \* Optional phases: fit them in as a weekend detour or skim them in Week 13 — don't let them block the core path.
 
@@ -46,21 +60,32 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 | Week | Phases | Goal for the Week |
 |------|--------|-------------------|
+| Before 1 | 🟢 0 Python, API and SQL Basics (skip if known) | Pull data from a public API, store it, and prove with a test that nothing went missing. |
 | 1 | 🟢 1 Foundations | Understand tokens, embeddings, context windows, and why hallucination happens. Play with prompts and settings; meet non-determinism early. |
 | 2 | 🟡 2 + 2.1 AI-assisted Coding & Multi-LLM | Generate Playwright tests with Copilot/Cursor/Claude Code. Run the same prompt across Claude, ChatGPT, and Gemini and diff the answers. |
 | 3 | 🟠 3 LLM APIs | Make raw API calls with structured output / JSON mode. Build a small test-data or test-case generator behind your own API. |
 | 4 | 🟣 5 RAG | Learn embeddings, chunking, and retrieval. Build a test-knowledge bot over your docs or past defects. |
 | 5 | 🟣 5.1 Vector DB (+ 🔵 4 Local Models detour) | Store log/test-case embeddings in FAISS or Chroma and retrieve similar past failures. If curious, run a local model with Ollama on the weekend. |
 | 6 | 🔴 6 Agents | Understand tool calling and planning loops. Build a bug-triage agent that reads a failure and proposes a root cause. |
-| 7 | 🔴 6.1 + ⚫ 6.2 Agent Frameworks & Agent Testing ★ | Build a QA-agent + Dev-agent crew, then learn to *test* agents: trajectory evaluation, tool-call correctness, multi-turn flows. |
+| 7 | 🔴 6.1 + ⚫ 6.2 Agent Frameworks & Agent Testing ★ (+ 🔵 6.3 Low-code detour) | Build a QA-agent + Dev-agent crew, then learn to *test* agents: trajectory evaluation, tool-call correctness, multi-turn flows. |
 | 8 | ⚫ 7 MCP + A2A ★ | Expose one of your own test tools (browser, DB, API harness) as an MCP server an agent can call. |
-| 9 | 🟤 8 AI IDE Ecosystem | Build a complete framework feature end-to-end with AI pair-programming in Cursor/Windsurf/Claude Code. |
+| 9 | 🟤 8 + ⚫ 8.1 + 8.2 AI IDEs, UI & API Automation ★ | Pick one: a locator healer for your UI tests, or tests generated from an API spec. Build it with AI pair-programming, and keep the other as a follow-up. |
 | 10 | ⚫ 9 AI Testing ★ | Build an LLM test suite that gates a PR — golden datasets offline plus online sampling, with Promptfoo or DeepEval. |
 | 11 | ⚫ 9.1 + 9.2 Adversarial & Non-Determinism ★ | Red-team a chatbot (prompt injection, jailbreaks) and wire adversarial cases into CI. Convert brittle string-match checks into semantic assertions. |
 | 12 | ⚫ 9.3 + 9.4 Observability & Guardrails | Trace a RAG/agent run in Langfuse or LangSmith. Add input/output validation so malformed or unsafe outputs never reach a user. |
 | 13 | 🔵 10 Performance & Cost (+ skim 🟢 11, 🟤 12) | Cut a workflow's token cost with caching and tighter prompts, and measure the delta. Skim deployment and fine-tuning — know when they're the wrong answer. |
+| After 13 | ⚫ 13 Capstone ★ (2–3 weeks) | Join the pieces into one pipeline, from requirement to test report, and publish it. |
 
 ---
+
+## 🟢 Phase 0 — Python, API and SQL Basics {#phase-0}
+
+**Focus:** Code other people can run (skip this if you already know it)
+
+- **What to learn:** Functions, classes, exceptions, type hints, logging, files and JSON, virtual environments, and `requirements.txt`. Calling APIs with auth, pagination, timeouts, and retries. SQL joins and grouping.
+- **Tools:** Python, pytest, httpx, SQLite
+- **Hands-on (SDET project):** Pull every page of results from a public API into SQLite, then write a test that proves no record was lost.
+- **Why it matters:** Most AI and evaluation tools are Python-first. If a colleague can't run your script, your results won't be trusted either.
 
 ## 🟢 Phase 1 — Foundations {#phase-1}
 
@@ -68,7 +93,7 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 - **What to learn:** AI vs ML vs LLMs, tokens, embeddings, context windows, temperature, and why hallucination happens.
 - **Tools:** A playground where the settings are visible and adjustable (Azure AI Foundry, OpenAI Playground) plus a tokenizer viewer, so you can literally watch text become tokens.
-- **Structured path (optional):** **Azure AI-900** gives you the vocabulary and a certificate to show for it; **AI-102** goes deeper into building. Certifications, not tools — treat them as one way to cover this phase, not a requirement. There are [AI-900 notes on this site](./azure-ai-900.mdx) if you want a head start.
+- **Structured path (optional):** [**AI-901**](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/) (Azure AI Fundamentals) gives you the vocabulary and a certificate to show for it; [**AI-103**](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/) (Azure AI Apps and Agents Developer Associate) goes deeper into building. Certifications, not tools — treat them as one way to cover this phase, not a requirement. The older AI-900 and AI-102 exams retired on June 30, 2026, but the [AI-900 notes on this site](./azure-ai-900.mdx) still work as background reading.
 - **Hands-on (SDET project):** Explore prompts, change settings, and watch outputs vary — meet non-determinism early.
 - **Why it matters:** A solid mental model so you never use AI blindly. The prerequisite for testing it well.
 
@@ -76,9 +101,9 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Prompt engineering + test generation
 
-- **What to learn:** Prompt engineering patterns, providing context, generating and refactoring test code.
+- **What to learn:** System vs user prompts, roles, few-shot examples, step-by-step reasoning, prompt chaining, and asking the model to review its own answer. Providing context, then generating and refactoring test code. Save the prompts that work as reusable agent skills.
 - **Tools:** GitHub Copilot, Cursor, Claude Code
-- **Hands-on (SDET project):** Generate Playwright tests, refactor a C#/SpecFlow framework, scaffold page objects.
+- **Hands-on (SDET project):** Generate Playwright tests, refactor a C#/SpecFlow framework, scaffold page objects. Then use prompts for test design: requirement gaps, boundary values, decision tables, and root-cause analysis.
 - **Why it matters:** The 5–10x productivity unlock, and the most natural on-ramp for any tester.
 
 ## 🟡 Phase 2.1 — Multi-LLM Usage {#phase-2-1}
@@ -94,8 +119,8 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** From user to builder
 
-- **What to learn:** API calls, structured output, JSON mode, tool/function calling, retries.
-- **Tools:** OpenAI, Azure OpenAI, Anthropic API
+- **What to learn:** Authentication, API calls, structured output, JSON mode, tool/function calling, and retries. Streaming responses, image input, and staying inside rate limits.
+- **Tools:** OpenAI, Azure OpenAI, Anthropic API, Gemini API
 - **Hands-on (SDET project):** Build a test-data or test-case generator service behind your own API.
 - **Why it matters:** The shift from consuming AI to building automation around it.
 
@@ -112,16 +137,16 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Grounding AI in your data
 
-- **What to learn:** Embeddings, chunking strategies, retrieval, re-ranking, and grounding answers.
+- **What to learn:** Embeddings, chunking strategies, retrieval, re-ranking, and grounding answers. LangChain's building blocks: prompt templates, chains, memory, and output parsers. Split by record, so each test case stays whole.
 - **Tools:** LangChain, LlamaIndex
 - **Hands-on (SDET project):** Build a test-knowledge bot over your docs, past defects, or framework wiki.
-- **Why it matters:** Turns a generic model into something that actually knows your system.
+- **Why it matters:** Turns a generic model into something that actually knows your system. One limit to remember: search shows what it found, so it can't prove that a test is missing.
 
 ## 🟣 Phase 5.1 — Vector DB {#phase-5-1}
 
 **Focus:** Similarity search
 
-- **What to learn:** Vector indexes, similarity search, metadata filtering.
+- **What to learn:** Vector indexes, similarity search, metadata filtering. Hybrid search, which adds keyword matching so exact ticket IDs and error codes are found too.
 - **Tools:** FAISS, Pinecone, Chroma
 - **Hands-on (SDET project):** Store log and test-case embeddings, then retrieve similar past failures.
 - **Why it matters:** Retrieval quality is the ceiling on RAG quality, and it is measurable.
@@ -130,7 +155,7 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Tool calling + planning loops
 
-- **What to learn:** Tool calling, ReAct-style loops, planning, memory, and when an agent is overkill.
+- **What to learn:** Tool calling, ReAct-style loops, planning, memory, reflection, and when an agent is overkill. Branches, retry limits, checkpoints, and a pause for human approval.
 - **Tools:** LangGraph
 - **Hands-on (SDET project):** Build a bug-triage agent that reads a failure and proposes a root cause.
 - **Why it matters:** Autonomous workflows are the next layer of automation, and a brand-new testing surface.
@@ -148,18 +173,27 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Evaluating agentic systems
 
-- **What to learn:** Trajectory evaluation, tool-call correctness, multi-step assertions, loop detection.
+- **What to learn:** Trajectory evaluation, tool-call correctness, multi-step assertions, loop detection. Treat an agent's "passed" as a claim, and check it against tool results and screenshots.
 - **Tools:** DeepEval, Power CAT Copilot Studio Kit
 - **Hands-on (SDET project):** Test a Copilot Studio agent end-to-end via Direct Line API — auth, tools, multi-turn flows.
 - **Why it matters:** Agents fail differently than single-turn LLMs. This is the gap most testers haven't closed yet.
+
+## 🔵 Phase 6.3 — Low-code AI Workflows (Optional) {#phase-6-3}
+
+**Focus:** Agents without much code
+
+- **What to learn:** Triggers, AI nodes, memory, connecting to tools like Jira, and the point where a workflow is easier to maintain as code.
+- **Tools:** Langflow, n8n
+- **Hands-on (SDET project):** Build a flow where a ticket goes in and draft test cases come out, with a person reviewing them before they are saved.
+- **Why it matters:** The quickest way to show a team what an agent could do, and a gentle start if you don't code every day.
 
 ## ⚫ Phase 7 — MCP + A2A ★ Core {#phase-7}
 
 **Focus:** The integration standard
 
-- **What to learn:** Model Context Protocol (model ↔ tools) and Agent-to-Agent protocol (agent ↔ agent) — the open standards every major platform now speaks.
-- **Tools:** MCP, A2A
-- **Hands-on (SDET project):** Expose your own test tools — browser, DB, API harness — as MCP servers an agent can call.
+- **What to learn:** Model Context Protocol (model ↔ tools) and Agent-to-Agent protocol (agent ↔ agent) — the open standards every major platform now speaks. In MCP, learn how clients, servers, and transports fit together, and when to offer a tool, a resource, or a prompt.
+- **Tools:** MCP, A2A, MCP Inspector, and ready-made servers for browsers, Git, files, and databases
+- **Hands-on (SDET project):** Expose your own test tools — browser, DB, API harness — as MCP servers an agent can call. Keep them read-only until you have a reason not to.
 - **Why it matters:** The standard way AI connects to tools. Knowing it is now table stakes, not a nice-to-have.
 
 ## 🟤 Phase 8 — AI IDE Ecosystem {#phase-8}
@@ -171,20 +205,38 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 - **Hands-on (SDET project):** Build a complete framework feature using AI pair-programming, start to finish.
 - **Why it matters:** The real day-to-day productivity shift, well beyond autocomplete.
 
+## ⚫ Phase 8.1 — AI in UI Automation ★ Core {#phase-8-1}
+
+**Focus:** Locators, healing, flaky tests
+
+- **What to learn:** AI-suggested locators, self-healing tests, screenshot analysis, and using failures to guide maintenance. Finding flaky tests by running the same build several times with retries off. The same ideas carry over to mobile with Appium.
+- **Tools:** Playwright, Playwright MCP (or the Playwright CLI if you work with a coding agent), Selenium, Stagehand
+- **Hands-on (SDET project):** Build a healer that proposes a locator fix as a pull request, instead of quietly making the test pass.
+- **Why it matters:** This is where AI meets the suite you already own. Healing without review can hide a real bug, so the review step is the skill.
+
+## ⚫ Phase 8.2 — AI for API Testing ★ Core {#phase-8-2}
+
+**Focus:** From API spec to trusted tests
+
+- **What to learn:** Turning an OpenAPI spec into test cases, schema and contract checks, negative cases, mock data, and reviewing generated tests.
+- **Tools:** OpenAPI, Postman, REST Assured, Playwright API testing
+- **Hands-on (SDET project):** Generate tests from a spec, then add a bug to the API on purpose and see whether they catch it.
+- **Why it matters:** An API spec gives AI clear facts to work from, so results are strong early. A test that has never failed still proves very little.
+
 ## ⚫ Phase 9 — AI Testing ★ Core {#phase-9}
 
 **Focus:** Your biggest differentiator
 
-- **What to learn:** Eval metrics, prompt and regression testing, golden datasets, LLM-as-judge.
+- **What to learn:** Eval metrics (relevance, faithfulness, groundedness, completeness, toxicity, bias), prompt and regression testing, golden datasets, LLM-as-judge. For RAG, score retrieval and the final answer separately.
 - **Tools:** Promptfoo, DeepEval, RAGAS
-- **Hands-on (SDET project):** Build an LLM test suite that gates a PR — offline goldens plus online sampling.
-- **Why it matters:** The single skill that separates a test engineer from a prompt tinkerer.
+- **Hands-on (SDET project):** Build an LLM test suite that gates a PR — offline goldens plus online sampling. Write the expected answers and agree the pass mark before you see any output, and score each category separately. Chatbots, RAG apps, copilots, and voice agents are all good targets.
+- **Why it matters:** The single skill that separates a test engineer from a prompt tinkerer. A good average can hide one category that fails badly.
 
 ## ⚫ Phase 9.1 — Adversarial / Red-Team ★ Core {#phase-9-1}
 
 **Focus:** Break it before they do
 
-- **What to learn:** Prompt injection, jailbreaks, data exfiltration, and automatic adversarial test generation.
+- **What to learn:** Prompt injection, jailbreaks, data exfiltration, agents with more tool access than they need, and automatic adversarial test generation.
 - **Tools:** Promptfoo red-team, Garak, PyRIT
 - **Hands-on (SDET project):** Red-team a chatbot or Copilot agent, then wire adversarial cases into a CI gate.
 - **Why it matters:** Prompt injection is the new SQL injection. For an SDET, this is a headline skill.
@@ -193,16 +245,16 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Stable tests for fuzzy outputs
 
-- **What to learn:** Semantic vs exact-match assertions, LLM-as-judge with pinned judges, re-baselining over time.
+- **What to learn:** Semantic vs exact-match assertions, LLM-as-judge with pinned judges, re-baselining over time. Run the real model several times and report the spread, and use a scripted fake model for fast, repeatable CI tests.
 - **Tools:** DeepEval, Promptfoo assertions
-- **Hands-on (SDET project):** Convert brittle string-match checks into stable, meaning-based assertions.
+- **Hands-on (SDET project):** Convert brittle string-match checks into stable, meaning-based assertions. Test your judge too: give it one answer you know is good and one you know is bad, and check it can tell them apart.
 - **Why it matters:** The bridge from classic flaky-test expertise straight into AI testing.
 
 ## ⚫ Phase 9.3 — Observability {#phase-9-3}
 
 **Focus:** See what the AI actually did
 
-- **What to learn:** Traces, spans, token usage, and tracking failures and hallucinations in production.
+- **What to learn:** Traces, spans, token usage, and tracking failures and hallucinations in production. The same thinking helps your pipeline: let AI group and summarise failed CI runs.
 - **Tools:** Langfuse, LangSmith, Braintrust, Arize Phoenix
 - **Hands-on (SDET project):** Trace a RAG or agent run, then sample live traffic and score it automatically.
 - **Why it matters:** You cannot debug, or improve, what you cannot see.
@@ -229,9 +281,9 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 
 **Focus:** Make it usable
 
-- **What to learn:** Hosting models and APIs, packaging, serverless basics.
-- **Tools:** Docker, Azure, Serverless
-- **Hands-on (SDET project):** Deploy an AI microservice that others can call.
+- **What to learn:** Hosting models and APIs, packaging, serverless basics. Environment variables, secrets, cloud permissions, and logs. Versioning prompts and models like code.
+- **Tools:** FastAPI, Docker, Azure, Serverless
+- **Hands-on (SDET project):** Deploy an AI microservice that others can call. Then remove one permission on purpose and find the cause from the logs alone.
 - **Why it matters:** Good to understand, but leans MLE/DevOps — a nice-to-have for a tester.
 
 ## 🟤 Phase 12 — Advanced (Optional) {#phase-12}
@@ -243,6 +295,25 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 - **Hands-on (SDET project):** Skim a fine-tuning walkthrough and learn to recognise when it is the wrong answer.
 - **Why it matters:** Out of scope for most SDETs — RAG plus good prompts cover the need. Know it exists; don't grind it.
 
+## ⚫ Phase 13 — Capstone ★ Core {#phase-13}
+
+**Focus:** One project that proves it all
+
+Build a small pipeline that takes a requirement and ends with a test report:
+
+1. **Read** a requirement document or ticket.
+2. **Analyse** it, and list the gaps and open questions.
+3. **Draft** test cases. A person reviews them before the next step.
+4. **Generate** Playwright scripts. A person reviews these too.
+5. **Run** them in CI and collect results, traces, and screenshots.
+6. **Report** what passed, what failed, and what was not covered.
+7. **Notify** the team in Slack or Teams.
+
+- **What to learn:** Joining the earlier phases together, deciding where a person must approve, and explaining results in plain English.
+- **Tools:** Whatever you used in earlier phases. Playwright, DeepEval, and GitHub Actions are a solid base.
+- **Hands-on (SDET project):** Test the pipeline itself with your Phase 9 skills: are the test cases faithful to the requirement? Publish it with a README, an architecture diagram, and a sample report. Finish with a one-page go/no-go summary, and check that a non-technical friend can repeat your recommendation back to you.
+- **Why it matters:** A project someone can open and run says more than a list of courses.
+
 ---
 
 ## 🚀 Where to Go Next
@@ -250,9 +321,12 @@ A realistic pace if you can invest focused evening/weekend hours alongside a job
 Pair this roadmap with the hands-on content already on this site:
 
 - [GitHub Copilot](./github-copilot.mdx) — the natural starting point for Phase 2
-- [Agentic AI](./agentic-ai.mdx) — videos and walkthroughs for Phases 6–6.1
 - [Prompt Library](./prompt-library.mdx) — ready-to-use prompts for testers
-- [Azure AI-900: AI Fundamentals](./azure-ai-900.mdx) — a structured way to cover Phase 1
+- [Agentic AI](./agentic-ai.mdx) — videos and walkthroughs for Phases 6–6.1
+- [AI Browser Automation](./ai-browser-automation.mdx), [Playwright](../Automation/playwright.mdx), and [Selenium](../Automation/selenium.mdx) — for Phase 8.1
+- [Learn API Testing](../API/learn-api-testing.mdx) and the [7-day API Testing Challenge](../API/api-testing-challenge/index.mdx) — for Phases 0 and 8.2
+- [Azure AI-900 notes](./azure-ai-900.mdx) — background reading for Phase 1 (the exam itself has been replaced by AI-901)
 - [AI Coding Failures & Pitfalls](./ai-coding-failures.mdx) — what to watch out for while using AI-assisted coding
+- [Resume guidance](../Mentorship/resume.mdx) — for when your capstone is ready to show
 
 #SharingIsCaring
