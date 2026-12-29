@@ -34,7 +34,7 @@ const sections = [
   {
     heading: 'AI & Emerging Tech',
     items: [
-      { icon: '☁️', title: 'Azure AI-900', desc: 'AI Fundamentals certification prep', link: '/docs/AI/azure-ai-900/' },
+      { icon: '☁️', title: 'Azure AI Fundamentals', desc: 'AI concepts on Azure, explained in free videos', link: '/docs/AI/azure-ai-900/' },
       { icon: '📋', title: 'Prompt Library', desc: 'AI prompts for testing & automation', link: '/docs/AI/prompt-library/' },
       { icon: '🌐', title: 'AI Browser Automation', desc: 'Automate browsers with AI tools', link: '/docs/AI/ai-browser-automation/' },
       { icon: '🛠️', title: 'GitHub Copilot Series', desc: 'AI-powered coding assistant tutorials', link: '/docs/AI/github-copilot/' },

@@ -3,8 +3,8 @@ title: Tell readers exam AI-900 is retired and AI-901 replaces it
 branch: content/ai-900-retired
 author: claude-opus-5-6 for Gaurav
 risk: medium
-status: draft
-approved_by:
+status: approved
+approved_by: udzialMeansShare
 ---
 
 ## Goal
@@ -34,34 +34,34 @@ Facts read on Microsoft Learn on 2026-12-29:
 How the videos on `docs/AI/azure-ai-900.mdx` compare with the AI-901 study guide (judged from their titles and
 page blurbs; the videos were not watched):
 
-| Videos                                                      | Use for AI-901                                                       |
-| ----------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1 Certification overview                                    | Out of date: describes the retired exam                              |
-| 2 Cloud, 3 Azure account                                    | Useful background: AI-901 expects familiarity with Azure             |
-| 4, 5, 6 Machine learning                                    | Background only: no machine learning objective in the study guide    |
-| 7 Generative AI, 14 Responsible AI                          | Direct match with the concepts area                                  |
-| 8 ChatGPT deployment                                        | Same idea as "deploy a model"; AI-901 does it in the Foundry portal  |
-| 9, 10 Vision, 13 Language, 15 Services overview             | Match the "identify AI workloads" concepts, not the Foundry building |
-| 11 Document Intelligence                                    | Same idea; AI-901 names Azure Content Understanding instead          |
-| 12 Azure AI Search                                          | Background only: not named in the study guide                        |
+| Videos                                          | Use for AI-901                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| 1 Certification overview                        | Out of date: describes the retired exam                              |
+| 2 Cloud, 3 Azure account                        | Useful background: AI-901 expects familiarity with Azure             |
+| 4, 5, 6 Machine learning                        | Background only: no machine learning objective in the study guide    |
+| 7 Generative AI, 14 Responsible AI              | Direct match with the concepts area                                  |
+| 8 ChatGPT deployment                            | Same idea as "deploy a model"; AI-901 does it in the Foundry portal  |
+| 9, 10 Vision, 13 Language, 15 Services overview | Match the "identify AI workloads" concepts, not the Foundry building |
+| 11 Document Intelligence                        | Same idea; AI-901 names Azure Content Understanding instead          |
+| 12 Azure AI Search                              | Background only: not named in the study guide                        |
 
 Not covered by this page: Foundry SDK apps, agents, speech apps, image generation, Content Understanding.
 `docs/AI/microsoft-foundry.mdx` covers model deployment and building an agent, so it is the next step on site.
 
 Every place on `origin/main` that mentions AI-900 or AI-102 (case-insensitive search, all tracked files):
 
-| Place                                                                   | Decision                                                  |
-| ----------------------------------------------------------------------- | --------------------------------------------------------- |
-| `docs/AI/azure-ai-900.mdx`                                              | Fix (main change)                                         |
-| `docs/AI/ai-models-concepts.mdx:82`, `docs/AI/microsoft-foundry.mdx:134` | Fix: "AI fundamentals certification" link text            |
-| `src/pages/index.tsx:37`                                                | Fix: "AI Fundamentals certification prep"                 |
-| `src/pages/courses.tsx:92-103`                                          | Fix: "Prepare for the AI-900 exam"                        |
-| `src/data/siteLinks.ts:159-161`                                         | Fix: "Certification prep for the ... exam"                |
-| `src/data/achievements.ts:341-342`                                      | Fix: course card says "for the AI-900 exam"               |
-| `src/data/achievements.ts:300`                                          | Keep: a certification Gaurav earned, still true           |
-| `docs/AI/sdet-ai-roadmap.mdx:71,255`                                    | Not here: branch `content/ai-roadmap-gaps` corrects it       |
-| `GITHUB-PROFILE-README.md:61-63`                                        | Not here: see Out of scope                                |
-| `internal/`, `video-integration-plan.md`, older plans, cover file names | Keep: historical records and file names                   |
+| Place                                                                    | Decision                                               |
+| ------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `docs/AI/azure-ai-900.mdx`                                               | Fix (main change)                                      |
+| `docs/AI/ai-models-concepts.mdx:82`, `docs/AI/microsoft-foundry.mdx:134` | Fix: "AI fundamentals certification" link text         |
+| `src/pages/index.tsx:37`                                                 | Fix: "AI Fundamentals certification prep"              |
+| `src/pages/courses.tsx:92-103`                                           | Fix: "Prepare for the AI-900 exam"                     |
+| `src/data/siteLinks.ts:159-161`                                          | Fix: "Certification prep for the ... exam"             |
+| `src/data/achievements.ts:341-342`                                       | Fix: course card says "for the AI-900 exam"            |
+| `src/data/achievements.ts:300`                                           | Keep: a certification Gaurav earned, still true        |
+| `docs/AI/sdet-ai-roadmap.mdx:71,255`                                     | Not here: branch `content/ai-roadmap-gaps` corrects it |
+| `GITHUB-PROFILE-README.md:61-63`                                         | Not here: see Out of scope                             |
+| `internal/`, `video-integration-plan.md`, older plans, cover file names  | Keep: historical records and file names                |
 
 ## Approach
 
@@ -106,37 +106,43 @@ Every place on `origin/main` that mentions AI-900 or AI-102 (case-insensitive se
 ## Steps
 
 1. In the frontmatter of `docs/AI/azure-ai-900.mdx`:
+
    - title: "Azure AI Fundamentals Videos (AI-900, Now Retired)"
    - sidebar_label: "Azure AI Fundamentals"
    - description: "Exam AI-900 retired on June 30, 2026 and AI-901 replaced it. Free Azure AI Fundamentals videos
      on AI concepts, and which ones still help you prepare for AI-901."
    - add `ai-901` to keywords and tags; keep the AI-900 ones.
+
 2. Change the h1 to "🎓 Azure AI Fundamentals: Free Video Series", rewrite the intro, and add the `:::warning`
    notice after the h1. Relabel the playlist link "Azure AI Fundamentals playlist (recorded for AI-900)".
+
 3. Add `## Using These Videos for AI-901 {#using-these-videos-for-ai-901}` before the video series, and add it
    to the contents list.
+
 4. Reword the video 1 blurb, the first Key Takeaway, Next Steps (add Microsoft Foundry first), and the closing
    lines that mention AI-900 preparation.
+
 5. Replace the "AI-900 Learning Path" and practice test bullets with the AI-901 exam page, study guide and
    course AI-901T00 (https://learn.microsoft.com/en-us/training/courses/ai-901t00).
+
 6. Change these strings; links stay the same:
 
-   | File                             | Field    | New text                                                                  |
-   | -------------------------------- | -------- | ------------------------------------------------------------------------- |
-   | `src/pages/courses.tsx`          | title    | Azure AI Fundamentals                                                     |
+   | File                             | Field    | New text                                                                                                        |
+   | -------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+   | `src/pages/courses.tsx`          | title    | Azure AI Fundamentals                                                                                           |
    |                                  | desc     | Machine learning, computer vision, NLP and generative AI concepts. Recorded for AI-900, now replaced by AI-901. |
-   |                                  | tags     | Azure, AI                                                                 |
-   |                                  | audience | AI beginners                                                              |
-   |                                  | format   | Concept videos and no-code demos                                          |
-   |                                  | outcome  | Understand core Azure AI concepts                                         |
-   | `src/data/achievements.ts` (341) | title    | Azure AI Fundamentals                                                     |
-   |                                  | desc     | Machine learning, computer vision, NLP and generative AI concepts on Azure. |
-   | `src/data/siteLinks.ts`          | title    | Azure AI Fundamentals                                                     |
-   |                                  | desc     | Free concept videos, recorded for AI-900 (now replaced by AI-901)         |
-   |                                  | tags     | azure, fundamentals, ai-901                                               |
-   | `src/pages/index.tsx`            | title    | Azure AI Fundamentals                                                     |
-   |                                  | desc     | AI concepts on Azure, explained in free videos                            |
-   | Two docs Next Steps links        | text     | **Azure AI Fundamentals** - AI concepts on Azure in 15 free videos        |
+   |                                  | tags     | Azure, AI                                                                                                       |
+   |                                  | audience | AI beginners                                                                                                    |
+   |                                  | format   | Concept videos and no-code demos                                                                                |
+   |                                  | outcome  | Understand core Azure AI concepts                                                                               |
+   | `src/data/achievements.ts` (341) | title    | Azure AI Fundamentals                                                                                           |
+   |                                  | desc     | Machine learning, computer vision, NLP and generative AI concepts on Azure.                                     |
+   | `src/data/siteLinks.ts`          | title    | Azure AI Fundamentals                                                                                           |
+   |                                  | desc     | Free concept videos, recorded for AI-900 (now replaced by AI-901)                                               |
+   |                                  | tags     | azure, fundamentals, ai-901                                                                                     |
+   | `src/pages/index.tsx`            | title    | Azure AI Fundamentals                                                                                           |
+   |                                  | desc     | AI concepts on Azure, explained in free videos                                                                  |
+   | Two docs Next Steps links        | text     | **Azure AI Fundamentals** - AI concepts on Azure in 15 free videos                                              |
 
 7. Run Verification, then open the PR with the `open-pr` skill.
 
