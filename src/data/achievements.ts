@@ -338,8 +338,8 @@ export const courses: Course[] = [
     price: 'Free',
   },
   {
-    title: 'Azure AI-900 Fundamentals',
-    desc: 'Machine learning, computer vision, NLP and generative AI for the AI-900 exam.',
+    title: 'Azure AI Fundamentals',
+    desc: 'Machine learning, computer vision, NLP and generative AI concepts on Azure.',
     href: '/docs/AI/azure-ai-900/',
     price: 'Free',
   },

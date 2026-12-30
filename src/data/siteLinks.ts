@@ -156,10 +156,10 @@ export const linkGroups: LinkGroup[] = [
         tags: ['limitations', 'pitfalls', 'hallucination'],
       },
       {
-        title: 'Azure AI-900: AI Fundamentals',
-        desc: 'Certification prep for the Azure AI Fundamentals exam',
+        title: 'Azure AI Fundamentals',
+        desc: 'Free concept videos, recorded for AI-900 (now replaced by AI-901)',
         href: '/docs/AI/azure-ai-900/',
-        tags: ['azure', 'certification', 'exam'],
+        tags: ['azure', 'fundamentals', 'ai-901'],
       },
       {
         title: 'Microsoft Foundry',
