@@ -3,8 +3,8 @@ title: Put the AI-901 videos first and keep readers on the site
 branch: content/ai-901-video-order
 author: claude-opus-5-6 for Gaurav
 risk: medium
-status: draft
-approved_by:
+status: approved
+approved_by: udzialMeansShare
 ---
 
 ## Goal

@@ -90,7 +90,7 @@ const freeCourses: Course[] = [
   {
     icon: '☁️',
     title: 'Azure AI Fundamentals',
-    desc: 'Machine learning, computer vision, NLP and generative AI concepts. Recorded for AI-900, now replaced by AI-901.',
+    desc: 'Free videos on AI-901 topics: generative AI, responsible AI, Microsoft Foundry, agents, vision and language.',
     link: '/docs/AI/azure-ai-900',
     gradient: 'linear-gradient(135deg, #0078d4 0%, #00bcf2 100%)',
     badge: 'FREE',

@@ -157,7 +157,7 @@ export const linkGroups: LinkGroup[] = [
       },
       {
         title: 'Azure AI Fundamentals',
-        desc: 'Free concept videos, recorded for AI-900 (now replaced by AI-901)',
+        desc: 'Free videos on AI-901 topics: generative AI, Foundry, agents and vision',
         href: '/docs/AI/azure-ai-900/',
         tags: ['azure', 'fundamentals', 'ai-901'],
       },
